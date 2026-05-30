@@ -31,6 +31,9 @@
 
 #include <target/image.h>
 
+/* Forward declaration of numicro ISP command handlers from numicro.c */
+extern const struct command_registration numicro_command_handlers[];
+
 /* Definition NUMICRO_DAP Flash Memory Address */
 #define NUMICRO_DAP_APROM_BASE		0x00000000
 #define NUMICRO_DAP_APROM_BASE2		0x00100000
@@ -2336,6 +2339,7 @@ static int numicro_dap_auto_probe(struct flash_bank *bank)
 const struct flash_driver numicro_dap_flash = {
 	.name					= "numicro_dap",
 	.usage					= "",
+	.commands				= numicro_command_handlers,
 	.flash_bank_command		= numicro_dap_flash_bank_command,
 	.erase					= numicro_dap_erase,
 	.protect				= numicro_dap_protect,
